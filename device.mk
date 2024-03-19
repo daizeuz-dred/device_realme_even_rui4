@@ -474,10 +474,6 @@ PRODUCT_PACKAGES += \
     android.hardware.thermal@2.0.vendor \
     android.hardware.thermal@1.0-impl
 
-# Touch
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.oplus
-
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0.vendor \
