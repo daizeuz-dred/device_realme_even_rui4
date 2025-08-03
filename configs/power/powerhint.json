@@ -268,6 +268,74 @@
       "ResetOnInit": true
     },
     {
+      "Name": "FGBoostPerf",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_fg_boost",
+      "Values": [
+        "0",
+        "50",
+        "100"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "TABoostPerf",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_ta_boost",
+      "Values": [
+        "0",
+        "50",
+        "100"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "BGBoostPerf",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/perfserv_bg_boost",
+      "Values": [
+        "0",
+        "50",
+        "100"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "FBTFloorBound",
+      "Path": "/sys/module/fbt_cpu/parameters/floor_bound",
+      "Values": [
+        "20",
+        "10",
+        "5",
+        "1"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "FBTVariance",
+      "Path": "/sys/module/fbt_cpu/parameters/variance",
+      "Values": [
+        "100",
+        "80",
+        "60",
+        "40",
+        "20",
+        "0"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 3
+    },
+    {
+      "Name": "CPUFreq",
+      "Path": "/proc/perfmgr/boost_ctrl/cpu_ctrl/boot_freq",
+      "Values": [
+        "0 -1 0 -1",
+        "6 -1 8 -1",
+        "-1 -1 -1 -1"
+      ],
+      "ResetOnInit": true
+    },
+    {
       "Name": "DRAMOppMin",
       "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
       "Values": [
@@ -277,8 +345,74 @@
       "ResetOnInit": true
     },
     {
+      "Name": "FBTBHROPP",
+      "Path": "/sys/module/fbt_cpu/parameters/bhr_opp",
+      "Values": [
+        "1",
+        "3",
+        "6",
+        "9",
+        "12",
+        "15"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "FBTBHR",
+      "Path": "/sys/module/fbt_cpu/parameters/bhr",
+      "Values": [
+        "5",
+        "10",
+        "50",
+        "100"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "EASMigrateCost",
+      "Path": "/proc/perfmgr/boost_ctrl/eas_ctrl/m_sched_migrate_cost_n",
+      "Values": [
+        "0",
+        "100000",
+        "200000",
+        "400000",
+        "800000",
+        "1000000",
+        "2000000",
+        "4000000",
+        "8000000",
+        "10000000"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 3
+    },
+    {
       "Name": "CCIFreqMode",
       "Path": "/proc/cpufreq/cpufreq_cci_mode",
+      "Values": [
+        "0",
+        "1"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 0
+    },
+    {
+      "Name": "GPUBlockBoost",
+      "Path": "/sys/kernel/fpsgo/common/gpu_block_boost",
+      "Values": [
+        "101",
+        "50",
+        "0",
+        "-1"
+      ],
+      "ResetOnInit": true,
+      "DefaultIndex": 2
+    },
+    {
+      "Name": "FBTBoostTA",
+      "Path": "/sys/kernel/fpsgo/fbt/boost_ta",
       "Values": [
         "0",
         "1"
@@ -402,15 +536,33 @@
     },
     {
       "PowerHint": "INTERACTION",
+      "Node": "CPUFreq",
+      "Duration": 0,
+      "Value": "6 -1 8 -1"
+    },
+    {
+      "PowerHint": "INTERACTION",
       "Node": "TAUclampMin",
       "Duration": 0,
       "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
+      "Node": "FBTBHROPP",
+      "Duration": 0,
+      "Value": "15"
+    },
+    {
+      "PowerHint": "INTERACTION",
       "Node": "CCIFreqMode",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "FGBoostPerf",
+      "Duration": 0,
+      "Value": "50"
     },
     {
       "PowerHint": "LAUNCH",
@@ -450,9 +602,27 @@
     },
     {
       "PowerHint": "LAUNCH",
+      "Node": "CPUFreq",
+      "Duration": 3000,
+      "Value": "0 -1 0 -1"
+    },
+    {
+      "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
       "Duration": 3000,
       "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "FBTBoostTA",
+      "Duration": 3000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "GPUBlockBoost",
+      "Duration": 3000,
+      "Value": "101"
     },
     {
       "PowerHint": "LAUNCH",
@@ -501,6 +671,12 @@
       "Node": "GPUSchedMode",
       "Duration": 0,
       "Value": "1"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "GPUBlockBoost",
+      "Duration": 0,
+      "Value": "50"
     },
     {
       "PowerHint": "DOUBLE_TAP_TO_WAKE",
