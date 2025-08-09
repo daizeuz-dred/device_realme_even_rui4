@@ -194,7 +194,7 @@ PRODUCT_PACKAGES += \
     libhidlmemory.vendor
 
 # Init
-$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_spaced)
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_even)
 
 # Inherit several Android Go Configurations (Beneficial for everyone, even on non-Go devices)
 PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
@@ -223,7 +223,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.spaced
+    android.hardware.light-service.even
 
 # Lineage Health
 PRODUCT_PACKAGES += \
@@ -233,7 +233,7 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class
 
 # LiveDisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service-spaced
+    vendor.lineage.livedisplay@2.1-service-even
 
 # Vendor Log Tag
 include $(LOCAL_PATH)/vendor_logtag.mk
@@ -301,14 +301,14 @@ PRODUCT_SOONG_NAMESPACES += bootable/deprecated-ota
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
-    FrameworksResOverlaySpaced \
-    SettingsOverlaySpaced \
-    SettingsProviderResOverlaySpaced \
-    SystemUIOverlaySpaced \
-    WifiResOverlaySpaced \
-    TetheringResOverlaySpaced \
-    CarrierConfigOverlaySpaced \
-    OplusDozeOverlaySpaced
+    FrameworksResOverlayEven \
+    SettingsOverlayEven \
+    SettingsProviderResOverlayEven \
+    SystemUIOverlayEven \
+    WifiResOverlayEven \
+    TetheringResOverlayEven \
+    CarrierConfigOverlayEven \
+    OplusDozeOverlayEven
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -351,21 +351,17 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml \
     frameworks/native/data/etc/android.software.vulkan.deqp.level-2020-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml \
-    $(LOCAL_PATH)/configs/permissions/com.android.hotwordenrollment.common.util.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/com.android.hotwordenrollment.common.util.xml
-
+    
 # PowerOffAlarm
 PRODUCT_PACKAGES += \
     PowerOffAlarm
 
 # Lineage-Specific overlays
 PRODUCT_PACKAGES += \
-    LineageApertureOverlaySpaced \
-    PowerOffAlarmOverlaySpaced \
-    LineageDialerOverlaySpaced \
-    LineageSDKOverlaySpaced
+    LineageApertureOverlayEven \
+    PowerOffAlarmOverlayEven \
+    LineageDialerOverlayEven \
+    LineageSDKOverlayEven
 
 # Power
 PRODUCT_PACKAGES += \
@@ -383,7 +379,9 @@ PRODUCT_PACKAGES += \
     libmtkperf_client
 
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/power/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
+    $(LOCAL_PATH)/configs/power/powercontable.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powercontable.xml \
+    $(LOCAL_PATH)/configs/power/powerscntbl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerscntbl.xml \
+	$(LOCAL_PATH)/configs/power/power_app_cfg.xml:$(TARGET_COPY_OUT_VENDOR)/etc/power_app_cfg.xml
 
 # Protobuf
 PRODUCT_PACKAGES += \
@@ -419,13 +417,13 @@ PRODUCT_OTHER_JAVA_DEBUG_INFO := false
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    fstab.mt6781 \
-    fstab.mt6781_ramdisk \
+    fstab.mt6768 \
+    fstab.mt6768_ramdisk \
     init.connectivity.rc \
     init.modem.rc \
-    init.mt6781.rc \
-    init.mt6781.power.rc \
-    init.mt6781.usb.rc \
+    init.mt6768.rc \
+    init.mt6768.power.rc \
+    init.mt6768.usb.rc \
     init.project.rc \
     init.sensor_1_0.rc \
     init.target.rc \
@@ -434,7 +432,7 @@ PRODUCT_PACKAGES += \
 
 # Fastboot
 PRODUCT_PACKAGES += \
-    init.recovery.mt6781.rc
+    init.recovery.mt6768.rc
 
 # Secure Element
 PRODUCT_PACKAGES += \
@@ -528,4 +526,4 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/realme/spaced/spaced-vendor.mk)
+$(call inherit-product, vendor/realme/even/even-vendor.mk)
