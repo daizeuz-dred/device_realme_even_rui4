@@ -16,6 +16,9 @@ $(call inherit-product-if-exists, vendor/mediatek/ims/ims.mk)
 # Pocket Mode
 $(call inherit-product-if-exists, packages/apps/PocketMode/pocket_mode.mk)
 
+# ViPER4Android
+$(call inherit-product, packages/apps/ViPER4AndroidFX/config.mk)
+
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 30
 

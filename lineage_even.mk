@@ -14,6 +14,9 @@ $(call inherit-product, device/realme/even/device.mk)
 # Inherit some common LineageOS stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# ViPER4Android
+TARGET_INCLUDE_VIPERFX := true
+
 # Axion Stuff
 PRODUCT_NO_CAMERA := false
 AXION_CAMERA_REAR_INFO := 50,2,2
