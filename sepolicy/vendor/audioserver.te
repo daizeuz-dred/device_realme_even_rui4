@@ -1,0 +1,3 @@
+# SELinux rules for audioserver
+# Allow audioserver to read vendor default properties created on tmpfs
+allow audioserver vendor_default_prop:file { read open getattr };
