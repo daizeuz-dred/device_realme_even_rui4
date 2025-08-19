@@ -780,6 +780,7 @@ vendor/lib/mt6768/libmtk_drvb.so
 vendor/lib/mt6768/libnir_neon_driver.so
 vendor/lib/mt6768/libpq_prot.so
 vendor/lib/arm.graphics-V1-ndk_platform.so
+vendor/lib/libolc_vnd.so
 vendor/lib/libDefaultFpsActor.so
 vendor/lib/libFrameRecord.so
 vendor/lib/libNoFpsActor.so
@@ -830,6 +831,7 @@ vendor/lib64/mt6768/libmtk_drvb.so
 vendor/lib64/mt6768/libnir_neon_driver.so
 vendor/lib64/mt6768/libpq_prot.so
 vendor/lib64/arm.graphics-V1-ndk_platform.so
+vendor/lib64/libolc_vnd.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
