@@ -1,9 +1,9 @@
 on early-init
     write /sys/module/musb_hdrc/parameters/kernel_init_done 1
-    # write /sys/module/musb_hdrc/parameters/musb_force_on 1
 
 on post-fs
-    setprop vendor.usb.vid "0x0E8D"
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.vid "0x0E8D"
     mkdir /dev/usb-ffs 0775 shell shell
     mkdir /dev/usb-ffs/adb 0770 shell shell
     mkdir /config/usb_gadget/g1 0770 shell shell
@@ -126,14 +126,22 @@ on property:sys.usb.config=hid && property:sys.usb.configfs=1
 ### start adbd at init.usb.configfs.rc ###
 on property:sys.usb.config=adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x201C
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x201C
+#else
+    setprop vendor.usb.pid 0x2769
+#endif
 on property:sys.usb.config=adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x2006
     setprop vendor.usb.acm_port1 ""
 on property:sys.usb.config=adb && property:vendor.usb.acm_cnt=2 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2029
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2029
+#else
+    setprop vendor.usb.pid 0x200E
+#endif
 
 on property:sys.usb.ffs.ready=1 && property:sys.usb.config=adb && \
 property:vendor.usb.acm_enable=1 && property:sys.usb.configfs=1
@@ -158,7 +166,11 @@ property:vendor.usb.acm_enable=0 && property:sys.usb.configfs=1
 ### main function : mtp ###
 on property:sys.usb.config=mtp && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2008
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2008
+#else
+    setprop vendor.usb.pid 0x2764
+#endif
 on property:sys.usb.config=mtp && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x2012
@@ -191,7 +203,11 @@ property:sys.usb.configfs=1 && property:vendor.usb.ffs.mtp.ready=1
 ### start adbd at init.usb.configfs.rc ###
 on property:sys.usb.config=mtp,adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x201D
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x201D
+#else
+    setprop vendor.usb.pid 0x2765
+#endif
 on property:sys.usb.config=mtp,adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x200A
@@ -259,7 +275,11 @@ property:sys.usb.configfs=1 && property:vendor.usb.ffs.ptp.ready=1
 ### start adbd at init.usb.configfs.rc ###
 on property:sys.usb.config=ptp,adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x200C
+#ifdef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x200C
+#else
+    setprop vendor.usb.pid 0x2772
+#endif
 on property:sys.usb.config=ptp,adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x200D
@@ -294,7 +314,11 @@ property:vendor.usb.ffs.ptp.ready=1
 ### main function : rndis ###
 on property:sys.usb.config=rndis && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2004
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2004
+#else
+    setprop vendor.usb.pid 0x276A
+#endif
 on property:sys.usb.config=rndis && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x2011
@@ -325,13 +349,17 @@ property:sys.usb.configfs=1
     setprop sys.usb.state ${sys.usb.config}
 
 #OPLUS_FEATURE_CHG_BASIC
-    on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
+on property:sys.usb.config=rndis,adb && property:sys.usb.configfs=1
     start adbd
 #end OPLUS_FEATURE_CHG_BASIC
 
 on property:sys.usb.config=rndis,adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2005
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2005
+#else
+    setprop vendor.usb.pid 0x2766
+#endif
 on property:sys.usb.config=rndis,adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x2010
@@ -489,7 +517,11 @@ property:vendor.usb.acm_enable=0 && property:sys.usb.configfs=1
 ### main function : mass_storage ###
 on property:sys.usb.config=mass_storage && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2002
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2002
+#else
+    setprop vendor.usb.pid 0x2768
+#endif
 on property:sys.usb.config=mass_storage && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x200F
@@ -519,14 +551,22 @@ property:sys.usb.configfs=1
 
 on property:sys.usb.config=mass_storage,adb && property:vendor.usb.acm_cnt=0 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2003
+#ifndef OPLUS_FEATURE_CHG_BASIC
+    #setprop vendor.usb.pid 0x2003
+#else
+    setprop vendor.usb.pid 0x2767
+#endif
 on property:sys.usb.config=mass_storage,adb && property:vendor.usb.acm_cnt=1 && \
 property:sys.usb.configfs=1
     setprop vendor.usb.pid 0x2006
     setprop vendor.usb.acm_port1 ""
 on property:sys.usb.config=mass_storage,adb && property:vendor.usb.acm_cnt=2 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2029
+#ifndef OPLUS_FEATURE_CHG_BASIC
+#   setprop vendor.usb.pid 0x2029
+#else
+    setprop vendor.usb.pid 0x200E
+#endif /*OPLUS_FEATURE_CHG_BASIC*/
 
 on property:sys.usb.config=mass_storage,adb && property:sys.usb.configfs=1
     start adbd
@@ -596,7 +636,11 @@ property:sys.usb.configfs=1
     setprop vendor.usb.acm_port1 ""
 on property:sys.usb.config=bicr,adb && property:vendor.usb.acm_cnt=2 && \
 property:sys.usb.configfs=1
-    setprop vendor.usb.pid 0x2029
+#ifndef OPLUS_FEATURE_CHG_BASIC
+#   setprop vendor.usb.pid 0x2029
+#else
+    setprop vendor.usb.pid 0x200E
+#endif /*OPLUS_FEATURE_CHG_BASIC*/
 
 on property:sys.usb.config=bicr,adb && property:sys.usb.configfs=1
     start adbd
