@@ -200,7 +200,7 @@ PRODUCT_PACKAGES += \
     libhidlmemory.vendor
 
 # Init
-$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_spaced)
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_even)
 
 # Inherit several Android Go Configurations (Beneficial for everyone, even on non-Go devices)
 PRODUCT_USE_PROFILE_FOR_BOOT_IMAGE := true
@@ -229,7 +229,7 @@ PRODUCT_PACKAGES += \
 
 # Lights
 PRODUCT_PACKAGES += \
-    android.hardware.light-service.spaced
+    android.hardware.light-service.lineage
 
 # Lineage Health
 PRODUCT_PACKAGES += \
@@ -239,7 +239,7 @@ $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class
 
 # LiveDisplay
 PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service-spaced
+    vendor.lineage.livedisplay@2.1-service-even
 
 # Vendor Log Tag
 include $(LOCAL_PATH)/configs/props/vendor_logtag.mk
@@ -313,14 +313,14 @@ PRODUCT_SOONG_NAMESPACES += bootable/deprecated-ota
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 PRODUCT_PACKAGES += \
-    FrameworksResOverlaySpaced \
-    SettingsOverlaySpaced \
-    SettingsProviderResOverlaySpaced \
-    SystemUIOverlaySpaced \
-    WifiResOverlaySpaced \
-    TetheringResOverlaySpaced \
-    CarrierConfigOverlaySpaced \
-    OplusDozeOverlaySpaced
+    FrameworksResOverlayEven \
+    SettingsOverlayEven \
+    SettingsProviderResOverlayEven \
+    SystemUIOverlayEven \
+    WifiResOverlayEven \
+    TetheringResOverlayEven \
+    CarrierConfigOverlayEven \
+    OplusDozeOverlayEven
 
 # Permissions
 PRODUCT_COPY_FILES += \
@@ -374,10 +374,10 @@ PRODUCT_PACKAGES += \
 
 # Lineage-Specific overlays
 PRODUCT_PACKAGES += \
-    LineageApertureOverlaySpaced \
-    PowerOffAlarmOverlaySpaced \
-    LineageDialerOverlaySpaced \
-    LineageSDKOverlaySpaced
+    LineageApertureOverlayEven \
+    PowerOffAlarmOverlayEven \
+    LineageDialerOverlayEven \
+    LineageSDKOverlayEven
 
 # Power
 PRODUCT_PACKAGES += \
@@ -431,13 +431,13 @@ PRODUCT_OTHER_JAVA_DEBUG_INFO := false
 
 # Rootdir
 PRODUCT_PACKAGES += \
-    fstab.mt6781 \
-    fstab.mt6781_ramdisk \
+    fstab.mt6768 \
+    fstab.mt6768_ramdisk \
     init.connectivity.rc \
     init.modem.rc \
-    init.mt6781.rc \
-    init.mt6781.power.rc \
-    init.mt6781.usb.rc \
+    init.mt6768.rc \
+    init.mt6768.power.rc \
+    init.mt6768.usb.rc \
     init.project.rc \
     init.sensor_1_0.rc \
     init.target.rc \
@@ -446,7 +446,7 @@ PRODUCT_PACKAGES += \
 
 # Fastboot
 PRODUCT_PACKAGES += \
-    init.recovery.mt6781.rc
+    init.recovery.mt6768.rc
 
 # Secure Element
 PRODUCT_PACKAGES += \
@@ -554,4 +554,4 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/realme/spaced/spaced-vendor.mk)
+$(call inherit-product, vendor/realme/even/even-vendor.mk)
