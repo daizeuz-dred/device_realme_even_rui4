@@ -11,13 +11,13 @@ vendor/lib64/libaal_mtk.so
 vendor/lib64/libaalservice.so
 
 # APU
+system_ext/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 vendor/lib/libapu_mdw.so
 vendor/lib/libapusys.so
 vendor/lib/libapusys_edma.so
 vendor/lib64/libapu_mdw.so
 vendor/lib64/libapusys.so
 vendor/lib64/libapusys_edma.so
-vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 
 # AEE
 vendor/lib/libaedv.so
@@ -529,7 +529,7 @@ vendor/bin/chipinfo
 vendor/etc/init/chipinfo_init.rc
 
 # Camera
--lib64/vendor.oplus.hardware.cameraextension@1.0.so:vendor/lib64/vendor.oplus.hardware.cameraextension@1.0.so
+lib64/vendor.oplus.hardware.cameraextension@1.0.so
 odm/lib/liboplus_platform_hwi.so
 odm/lib/libormshalclient.so
 odm/lib/libosensehalclient.so
@@ -544,6 +544,8 @@ odm/lib64/vendor.oplus.hardware.engcamera@1.0.so
 odm/lib64/vendor.oplus.hardware.osense.client@1.0.so
 vendor/bin/hw/camerahalserver
 vendor/etc/init/camerahalserver.rc
+vendor/lib/libcam.halsensor.so
+vendor/lib/libcam.utils.sensorprovider.so
 vendor/lib/libmpbase.so
 vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so
@@ -598,10 +600,6 @@ vendor/lib64/libSonyIMX386PdafLibrary.so
 vendor/lib64/libSonyIMX386PdafLibraryWrapper.so
 vendor/lib64/libSonyIMX519PdafLibrary.so
 vendor/lib64/libSonyIMX519PdafLibraryWrapper.so
-vendor/lib64/libaal_cust.so
-vendor/lib64/libaal_key.so
-vendor/lib64/libaal_mtk.so
-vendor/lib64/libaalservice.so
 vendor/lib64/libarcsoft_scbokeh_image.so
 vendor/lib64/libasn1c_core.so
 vendor/lib64/libasn1c_mapi.so
@@ -657,8 +655,6 @@ vendor/lib64/libfeature_lmv.so
 vendor/lib64/libfeature_rss.so
 vendor/lib64/libfeatureiodrv_mem.so
 vendor/lib64/libmpbase.so
-vendor/lib64/libmtkcam.eventcallback.so
-vendor/lib64/libmtkcam.eventcallback.so
 vendor/lib64/libmtkcam.eventcallback.so
 vendor/lib64/libmtkcam.featurepipe.capture.so
 vendor/lib64/libmtkcam.featurepipe.streaming.so
@@ -759,7 +755,7 @@ vendor/etc/camera/M_Attribute_AG_BMW_1.1.0.model.hardcode
 vendor/etc/camera/M_Attribute_Gender_Age_1.0.model.hardcode
 vendor/etc/camera/M_FaceAttribute_RGB_age_gender_1.7.1.model.hardcode
 
-# Display
+# Display - from RMX3710 RUI 5
 odm/lib/libdpservice.so
 odm/lib64/libdpservice.so
 vendor/bin/hw/android.hardware.graphics.allocator@4.0-service-mediatek
@@ -796,7 +792,6 @@ vendor/lib/libgralloctypes_mtk.so
 vendor/lib/libion_mtk.so
 vendor/lib/libion_ulit.so
 vendor/lib/libmml.so
-vendor/lib/libolc_vnd.so
 vendor/lib/libpq_cust_base.so
 vendor/lib/libpqframework.so
 vendor/lib/libpqparamparser.so
@@ -849,7 +844,6 @@ vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/libion_mtk.so
 vendor/lib64/libion_ulit.so
 vendor/lib64/libmml.so
-vendor/lib64/libolc_vnd.so
 vendor/lib64/libpq_cust_base.so
 vendor/lib64/libpqframework.so
 vendor/lib64/libpqparamparser.so
@@ -2130,8 +2124,6 @@ odm/lib64/libsl_fp_impl.so
 odm/lib64/vendor.oplus.hardware.biometrics.fingerprint@2.1.so;MODULE_SUFFIX=_odm
 odm/lib64/vendor.oplus.hardware.commondcs@1.0.so;MODULE_SUFFIX=_odm
 odm/init.oplus.fingerprints.rc
-vendor/lib/vendor.oplus.hardware.commondcs@1.0.so
-vendor/lib64/vendor.oplus.hardware.commondcs@1.0.so
 
 # Gatekeeper
 vendor/lib/hw/libMcGatekeeper.so
@@ -2585,14 +2577,10 @@ odm/lib64/oplus.sensors.ssc.so
 odm/lib64/vendor.oplus.hardware.oplusSensor@1.0.so
 vendor/bin/hw/android.hardware.sensors@2.0-service.multihal-mediatek
 vendor/etc/init/android.hardware.sensors@2.0-service.multihal-mediatek.rc
-vendor/lib/libcam.halsensor.so
-vendor/lib/libcam.utils.sensorprovider.so
 vendor/lib/libhwm.so
 vendor/lib/librgbwlightsensor.so
 vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
 vendor/lib64/hw/sensors.mt6768.so
-vendor/lib64/libcam.halsensor.so
-vendor/lib64/libcam.utils.sensorprovider.so
 vendor/lib64/libhwm-oplus.so
 vendor/lib64/libhwm.so
 vendor/lib64/libksensor.so
@@ -2695,7 +2683,6 @@ vendor/lib/libTEECommon.so
 vendor/lib/libgz_gp_client.so
 vendor/lib/libgz_uree.so
 vendor/lib64/hw/kmsetkey.trustonic.so
-vendor/lib64/hw/libMcGatekeeper.so
 vendor/lib64/libMcClient.so
 vendor/lib64/libTEECommon.so
 vendor/lib64/libgz_gp_client.so
