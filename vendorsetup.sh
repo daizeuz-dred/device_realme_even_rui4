@@ -1,9 +1,9 @@
 echo start cloning repos
 VT=vendor/realme/even/even-vendor.mk
-if ! [ -a $VT ]; then git clone -b main-oss https://github.com/Badmaneers/vendor_realme_even_rui4 vendor/realme/even
+if ! [ -a $VT ]; then git clone -b main-oss https://github.com/Badmaneers/vendor_realme_even_rui4 --depth=1 vendor/realme/even
 fi
 KT=kernel/realme/even/KernelSU/kernel/Kconfig
-if ! [ -a $KT ]; then rm -rf kernel/realme/even && git clone -b rui4-main-upstream  --recurse-submodules https://github.com/Badmaneers/kernel_realme_even.git kernel/realme/even
+if ! [ -a $KT ]; then rm -rf kernel/realme/even && git clone --recurse-submodules https://github.com/Badmaneers/kernel_realme_even.git --depth=1 kernel/realme/even
 fi
 MTK_SEPOLICY=device/mediatek/sepolicy_vndr/SEPolicy.mk
 if ! [ -a $MTK_SEPOLICY ]; then git clone https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr device/mediatek/sepolicy_vndr
