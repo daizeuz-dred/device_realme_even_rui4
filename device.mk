@@ -233,10 +233,6 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/oplus_chg/battery/mmi_charging_enable)
 
-# LiveDisplay
-PRODUCT_PACKAGES += \
-    vendor.lineage.livedisplay@2.1-service-even
-
 # Vendor Log Tag
 include $(LOCAL_PATH)/configs/props/vendor_logtag.mk
 
